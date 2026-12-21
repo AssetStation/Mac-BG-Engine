@@ -43,9 +43,9 @@ def remove_bg(input_path, output_path, model_name="u2net.onnx", use_gpu=False, e
         if not os.path.exists(rmbg_file):
             rmbg_file = os.path.join(exe_dir, "rmbg-1.4.onnx")
 
-        # Upgrade default/u2net/isnet requests to RMBG-1.4 if available (handles both photos & 2D/anime cleanly)
+        # Upgrade default/u2net requests to RMBG-1.4 if available; keep explicit isnet requests on ISNet-Anime
         m_lower = model_name.lower()
-        if ("u2net" in m_lower or "rmbg" in m_lower or "isnet" in m_lower) and os.path.exists(rmbg_file):
+        if ("u2net" in m_lower or "rmbg" in m_lower) and os.path.exists(rmbg_file):
             model_path = rmbg_file
             is_rmbg = True
             is_isnet = False
